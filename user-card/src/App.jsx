@@ -1,16 +1,21 @@
 import React from 'react'
 import Card from './components/Card';
+import Navbar from './components/Navbar';
+import { useState } from 'react';
+import { Routes ,Route } from 'react-router-dom';
+import Home from './Pages/Home';
+import About from './Pages/About';
 
 
 const App = () => {
 
-  const users = [
+  const [users, setusers] = useState( [
   {
     id: 1,
     name: "Rahul Sharma",
     mutualFriends: 12,
     image: "https://picsum.photos/id/1011/300/300",
-    isFriend: false
+    isFriend: true
   },
   {
     id: 2,
@@ -145,12 +150,29 @@ const App = () => {
     image: "https://picsum.photos/id/1021/300/300",
     isFriend: false
   }
-];
+])
+
+  const toggleFriends = (id)=>{
+
+    console.log(id);
+    
+    setusers((usersData)=>{
+        return usersData.map((user)=>{
+          return user.id === id? {...user , isFriend : !user.isFriend}: user;
+        })
+    })
+  }
 
 
   return (
-    <div className='cards min-h-screen w-full bg-white p-10 flex gap-2.5 flex-wrap'>
-      <Card users={users}/>
+    <div className='cards min-h-screen w-full bg-white  flex gap-2.5 flex-wrap'>
+      <Navbar/>
+    
+     <Routes>
+      <Route path='/' element={<Home/>}/>
+      <Route path='/about' element={<About/>}/>
+      <Route path='/card' element={<Card users={users} toggleFriends={toggleFriends}/>}/>
+     </Routes>
       
 
     </div>

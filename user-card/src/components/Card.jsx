@@ -1,6 +1,6 @@
 import React from "react";
 
-const Card = ({ users }) => {
+const Card = ({ users , toggleFriends}) => {
   console.log(users);
 
   return (
@@ -17,7 +17,11 @@ const Card = ({ users }) => {
           <div className="bottom">
             <h1 className="text-xl font-bold">{user.name}</h1>
             <h1> mutualFriends {user.mutualFriends}</h1>
-            <button className={`w-full  rounded py-2 font-bold  ${user.isFriend? "bg-red-300" : "bg-blue-400"}`}>
+            <button
+            onClick={()=>{
+                toggleFriends(user.id)
+            }}
+            className={`w-full  rounded py-2 font-bold cursor-pointer  ${user.isFriend? "bg-red-300" : "bg-blue-400"}`}>
              {user.isFriend? "Unfollow"  : "Follow"  }
             </button>
           </div>
